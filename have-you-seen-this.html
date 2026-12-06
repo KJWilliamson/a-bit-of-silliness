@@ -1,0 +1,2407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A Bit of Silliness is a hand-picked collection of 316 interesting, funny and smile-making websites. There is no list to browse — tap the Silliness button and land somewhere delightful.">
+<link rel="icon" href="data:,">
+<title>A Bit of Silliness — Tap for a Random Interesting Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff6fa; --card:#ffffff; --ink:#26214a; --muted:#5b567e;
+    --coral:#ff4d6d; --coral-dark:#e03355; --teal:#079e9e; --blue:#3a86ff;
+    --purple:#8338ec; --pink-soft:#ffe3ec; --teal-soft:#d9f4f2; --blue-soft:#e0ebff;
+    --line:#f0d9e6; --shadow:rgba(38,33,74,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#17142e; --card:#231f45; --ink:#f5f2ff; --muted:#c3bde0;
+      --coral:#ff6382; --coral-dark:#ff4d6d; --teal:#2dd4bf; --blue:#7db1ff;
+      --purple:#c39bff; --pink-soft:#3d2440; --teal-soft:#173d3d; --blue-soft:#26355c;
+      --line:#3a3468; --shadow:rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px; line-height:1.55;
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(circle, var(--pink-soft) 3px, transparent 3.5px),
+      radial-gradient(circle, var(--teal-soft) 3px, transparent 3.5px),
+      radial-gradient(circle, var(--blue-soft) 2.5px, transparent 3px);
+    background-size:150px 150px, 190px 190px, 120px 120px;
+    background-position:0 0, 60px 90px, 30px 40px;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px 64px}
+  header.hero{text-align:center;padding:44px 0 8px}
+  .kicker{
+    display:inline-block;font-weight:800;font-size:.82rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--teal);
+    background:var(--teal-soft);border-radius:999px;padding:5px 14px;
+  }
+  h1{
+    font-family:Fredoka,system-ui,sans-serif;font-weight:700;
+    font-size:clamp(2.6rem,9vw,4.6rem);line-height:1.02;margin:16px 0 10px;
+  }
+  h1 .pop{color:var(--coral)}
+  .lede{max-width:640px;margin:0 auto;color:var(--muted);font-size:1.13rem}
+  .lede strong{color:var(--ink)}
+  .stage{text-align:center;padding:30px 0 6px}
+  #silliness{
+    font-family:Fredoka,system-ui,sans-serif;font-weight:700;
+    font-size:clamp(2rem,8vw,3.2rem);letter-spacing:.01em;
+    color:#fff;background:var(--coral);border:0;cursor:pointer;
+    padding:.42em 1.15em;border-radius:999px;min-height:72px;
+    box-shadow:0 8px 0 var(--coral-dark),0 18px 34px var(--shadow);
+    transition:transform .12s ease, box-shadow .12s ease;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  }
+  #silliness:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:0 10px 0 var(--coral-dark),0 22px 38px var(--shadow)}
+  #silliness:active{transform:translateY(6px);box-shadow:0 2px 0 var(--coral-dark),0 8px 18px var(--shadow)}
+  #silliness:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{
+    outline:3px solid var(--blue);outline-offset:3px;
+  }
+  .stage .hint{color:var(--muted);margin:20px auto 0;max-width:520px}
+  .last-pick{
+    display:none;max-width:640px;margin:22px auto 0;text-align:left;
+    background:var(--card);border:2px solid var(--line);border-radius:18px;
+    padding:16px 18px;box-shadow:0 6px 20px var(--shadow);
+  }
+  .last-pick.show{display:flex;gap:14px;align-items:flex-start}
+  .last-pick-text{flex:1;min-width:0}
+  .last-pick-text .landed{margin:0;font-weight:800}
+  .last-pick-text .landed a{color:var(--coral-dark);text-decoration-thickness:2px;text-underline-offset:3px}
+  @media (prefers-color-scheme: dark){ .last-pick-text .landed a{color:var(--coral)} }
+  .last-pick-text .desc{margin:4px 0 0;color:var(--muted)}
+  .heart{
+    flex:0 0 auto;width:44px;height:44px;border-radius:50%;cursor:pointer;
+    border:2px solid var(--line);background:var(--bg);color:var(--muted);
+    font-size:1.25rem;line-height:1;display:grid;place-items:center;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .heart[aria-pressed="true"]{background:var(--pink-soft);border-color:var(--coral);color:var(--coral-dark)}
+  @media (prefers-color-scheme: dark){ .heart[aria-pressed="true"]{color:var(--coral)} }
+  .favs{display:none;max-width:640px;margin:20px auto 0;text-align:left}
+  .favs.show{display:block}
+  .favs-title{
+    font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:1.2rem;margin:0;
+  }
+  .favs-note{color:var(--muted);margin:2px 0 0;font-size:.95rem}
+  .fav-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:12px 0 0}
+  .fav-item{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--pink-soft);border:2px solid var(--line);border-radius:999px;
+    padding:4px 6px 4px 14px;max-width:100%;
+  }
+  .fav-item a{color:var(--ink);font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+  .fav-item a:hover{text-decoration:underline;text-underline-offset:3px}
+  .fav-remove{
+    flex:0 0 auto;width:32px;height:32px;border-radius:50%;cursor:pointer;
+    border:0;background:transparent;color:var(--coral-dark);font-size:1rem;line-height:1;
+    display:grid;place-items:center;-webkit-tap-highlight-color:transparent;
+  }
+  @media (prefers-color-scheme: dark){ .fav-remove{color:var(--coral)} }
+  .burst{animation:burst .45s ease}
+  @keyframes burst{0%{transform:scale(1)}35%{transform:scale(1.07) rotate(1.5deg)}70%{transform:scale(.98) rotate(-1deg)}100%{transform:scale(1)}}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    #silliness{transition:none}
+    #silliness:hover{transform:none}
+    .burst{animation:none}
+  }
+  section{margin-top:44px}
+  h2{
+    font-family:Fredoka,system-ui,sans-serif;font-weight:600;
+    font-size:clamp(1.55rem,5vw,2.1rem);line-height:1.15;margin:0 0 10px;
+  }
+  h2 .dot{color:var(--teal)}
+  .section-intro{color:var(--muted);max-width:700px;margin:0 0 18px}
+  .suggest-card{
+    background:var(--card);border:2px solid var(--line);border-radius:20px;
+    padding:20px;box-shadow:0 6px 20px var(--shadow);max-width:740px;
+  }
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:800;margin-bottom:6px}
+  .field .optional{color:var(--muted);font-weight:600}
+  .field input,.field textarea,.confirm textarea{
+    width:100%;font:inherit;color:var(--ink);
+    background:var(--bg);border:2px solid var(--line);border-radius:12px;
+    padding:10px 14px;min-height:48px;
+  }
+  .field textarea{min-height:84px;resize:vertical}
+  .field input::placeholder,.field textarea::placeholder{color:var(--muted)}
+  .submit{
+    font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:1.15rem;
+    color:var(--bg);background:var(--teal);border:0;cursor:pointer;
+    border-radius:999px;padding:12px 28px;min-height:52px;
+    box-shadow:0 5px 0 var(--shadow);-webkit-tap-highlight-color:transparent;
+  }
+  .form-error{color:var(--coral-dark);font-weight:700;min-height:1.5em;margin:10px 0 0}
+  @media (prefers-color-scheme: dark){ .form-error{color:var(--coral)} }
+  .confirm{
+    display:none;margin-top:18px;background:var(--teal-soft);
+    border:2px solid var(--teal);border-radius:16px;padding:16px 18px;
+  }
+  .confirm.show{display:block}
+  .confirm p{margin:0 0 12px}
+  .confirm textarea{background:var(--card);min-height:96px;resize:vertical;margin-bottom:12px}
+  .confirm-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .secondary{
+    font:inherit;font-weight:800;cursor:pointer;min-height:46px;
+    color:var(--ink);background:var(--card);border:2px solid var(--teal);
+    border-radius:999px;padding:8px 20px;-webkit-tap-highlight-color:transparent;
+  }
+  .copy-status{font-weight:700;margin:12px 0 0;min-height:1.5em}
+  .prose{max-width:740px}
+  .prose p{margin:0 0 14px}
+  .prose a{color:var(--coral-dark);font-weight:700}
+  @media (prefers-color-scheme: dark){ .prose a{color:var(--coral)} }
+  details{
+    background:var(--card);border:2px solid var(--line);border-radius:16px;
+    padding:6px 18px;margin-bottom:10px;max-width:740px;
+  }
+  summary{cursor:pointer;font-weight:800;padding:10px 0;min-height:44px}
+  details p{margin:0 0 14px;color:var(--muted)}
+  footer{
+    margin-top:52px;padding-top:20px;border-top:2px solid var(--line);
+    color:var(--muted);text-align:center;font-size:.95rem;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="kicker">316 hand-picked corners of the web</span>
+  <h1>A Bit of <span class="pop">Silliness</span></h1>
+  <p class="lede">Remember when the internet was a place you <strong>wandered</strong>, and one click could land you somewhere wonderful, weird, or completely pointless in the best way? This is that feeling, in one big button. There&rsquo;s no list to browse — tap it, and you&rsquo;ll land on a random interesting website, no two taps alike.</p>
+</header>
+
+<main>
+  <div class="stage">
+    <button id="silliness" type="button">Silliness</button>
+    <p class="hint">One tap opens a surprise website in a new tab. Come back and tap again whenever you need another smile.</p>
+    <div class="last-pick" id="lastPick" aria-live="polite">
+      <div class="last-pick-text">
+        <p class="landed" id="landedText"></p>
+        <p class="desc" id="landedDesc"></p>
+      </div>
+      <button class="heart" id="heartCurrent" type="button" aria-pressed="false" aria-label="Heart this site as a favourite">&#9825;</button>
+    </div>
+    <div class="favs" id="favs">
+      <p class="favs-title">Hearted this visit &#10084;</p>
+      <p class="favs-note">Your favourites gather here while you&rsquo;re on this page.</p>
+      <ul class="fav-list" id="favList"></ul>
+    </div>
+  </div>
+
+  <section aria-labelledby="suggest-heading">
+    <h2 id="suggest-heading">Suggest a site<span class="dot">.</span></h2>
+    <p class="section-intro">Know a delightful corner of the web that belongs behind the button? Drop it in below and send it in for review. Every suggestion is checked first — nothing joins the Silliness button until it&rsquo;s been looked over and verified live.</p>
+    <div class="suggest-card">
+      <form id="suggestForm" name="suggest-a-site" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="suggest-a-site">
+        <p hidden aria-hidden="true"><label>Don&rsquo;t fill this out if you&rsquo;re human: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="field">
+          <label for="suggestUrl">Website address</label>
+          <input id="suggestUrl" name="url" type="text" inputmode="url" autocomplete="url" placeholder="https://example.com" required>
+        </div>
+        <div class="field">
+          <label for="suggestNote">What is it?</label>
+          <textarea id="suggestNote" name="note" maxlength="240" placeholder="A short note — what will people find there?" required></textarea>
+        </div>
+        <div class="field">
+          <label for="suggestName">Your name <span class="optional">(optional)</span></label>
+          <input id="suggestName" name="name" type="text" autocomplete="name" maxlength="60" placeholder="So we know who to thank">
+        </div>
+        <button class="submit" id="suggestSubmit" type="submit">Suggest this site</button>
+        <p class="form-error" id="formError" aria-live="polite"></p>
+      </form>
+      <div class="confirm" id="confirm" role="status">
+        <p id="confirmText"></p>
+        <label for="suggestionText" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Your suggestion, ready to copy</label>
+        <textarea id="suggestionText" readonly></textarea>
+        <div class="confirm-actions">
+          <button class="secondary" id="copySuggestion" type="button">Copy suggestion</button>
+          <button class="secondary" id="downloadSuggestion" type="button">Download suggestion</button>
+          <button class="secondary" id="suggestAnother" type="button">Suggest another</button>
+        </div>
+        <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="why-heading">
+    <h2 id="why-heading">Why stumble<span class="dot">?</span></h2>
+    <p>There used to be a beloved website called StumbleUpon. You pressed one button and it threw you at some interesting corner of the internet you would never have found on your own — a one-joke page about bouncing cats, a map of the wind, a stranger&rsquo;s window on the other side of the world. It closed in 2018, and a lot of us still miss that feeling of happy, aimless discovery.</p>
+    <p>A Bit of Silliness is our small tribute to it. Every one of the 316 sites behind the button was picked by a human, checked to make sure it still works, and chosen because it might make somebody smile, gasp, or say &ldquo;well, would you look at that.&rdquo; Some are pure nonsense. Some are genuinely useful. A few are quietly beautiful. Most ask nothing of you at all; a handful offer optional accounts or subscriptions if you fall in love.</p>
+    <p>So tap the button when you have five spare minutes, when the day needs lightening, or when you want to show a friend that the internet is still full of delightful odd corners. Then tap it again. That is rather the point.</p>
+  </section>
+
+  <section aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Good questions<span class="dot">.</span></h2>
+    <details>
+      <summary>What happens when I tap the Silliness button?</summary>
+      <p>It picks one website at random from the 316 behind the button and opens it in a new tab, so this page stays right where you left it. It never sends you to the same site twice in a row. When you come back, you&rsquo;ll see where you landed — and you can heart it to keep it handy while you&rsquo;re here.</p>
+    </details>
+    <details>
+      <summary>Can I look through the list instead of being surprised?</summary>
+      <p>No — and that&rsquo;s deliberate. There&rsquo;s no list underneath and no way to browse the stash; the only way to see a site is to tap the button and see where you land. The one exception is your own hearted favourites, which gather under the button so you can revisit the ones you loved.</p>
+    </details>
+    <details>
+      <summary>Are these websites free?</summary>
+      <p>Nearly all of them are free to enjoy. A few, like some games and news sites, offer optional paid extras, but you can always have a good poke around without paying or signing up.</p>
+    </details>
+    <details>
+      <summary>Is anything here loud or flashy?</summary>
+      <p>A couple of the classics make noise, and one gets flashy and loud if you shake it hard — so if a page starts shouting, that&rsquo;s the joke working as intended. Most of the stash is calm, curious stuff.</p>
+    </details>
+    <details>
+      <summary>How do suggested sites get added?</summary>
+      <p>Submitted suggestions land in a review queue and are checked before anything is added: the link has to work, and the site has to earn its place behind the button. Nothing goes in automatically, so the stash stays hand-picked.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p>A Bit of Silliness — a small, cheerful corner of the web, made for wandering.<br>
+  All the websites the button sends you to belong to their own creators; we just point and smile.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var SITES = [
+  {
+    "cat": "silly",
+    "url": "https://theuselessweb.com/",
+    "name": "The Useless Web",
+    "desc": "Press its button and get whisked to some gloriously pointless corner of the internet."
+  },
+  {
+    "cat": "games",
+    "url": "https://neal.fun/",
+    "name": "Neal.fun",
+    "desc": "A playground of clever little interactive toys, from scrolling to the bottom of the ocean to spending a fortune."
+  },
+  {
+    "cat": "silly",
+    "url": "https://pointerpointer.com/",
+    "name": "Pointer Pointer",
+    "desc": "Hold your cursor still and a photograph appears of a stranger pointing right at it."
+  },
+  {
+    "cat": "make",
+    "url": "https://thisissand.com/",
+    "name": "This Is Sand",
+    "desc": "Pour streams of coloured sand and watch them settle into soft, layered pictures."
+  },
+  {
+    "cat": "silly",
+    "url": "https://www.koalastothemax.com/",
+    "name": "Koalas to the Max",
+    "desc": "Keep clicking the circles and a hidden picture slowly reveals itself, dot by dot."
+  },
+  {
+    "cat": "silly",
+    "url": "https://longdogechallenge.com/",
+    "name": "The Long Doge Challenge",
+    "desc": "Scroll, and scroll, and scroll some more along the longest dog on the internet."
+  },
+  {
+    "cat": "silly",
+    "url": "https://eelslap.com/",
+    "name": "Eel Slap",
+    "desc": "Wave your mouse and slap a very patient face with an eel. That is the whole website."
+  },
+  {
+    "cat": "games",
+    "url": "https://findtheinvisiblecow.com/",
+    "name": "Find the Invisible Cow",
+    "desc": "Hunt for a cow you cannot see by following the moos — louder means warmer."
+  },
+  {
+    "cat": "silly",
+    "url": "https://www.staggeringbeauty.com/",
+    "name": "Staggering Beauty",
+    "desc": "Wiggle the little worm gently — shake it too hard and things get loud and flashy, so mind your eyes and ears."
+  },
+  {
+    "cat": "silly",
+    "url": "https://cat-bounce.com/",
+    "name": "Cat Bounce",
+    "desc": "Cats bounce around your screen, and clicking makes even more cats rain down."
+  },
+  {
+    "cat": "silly",
+    "url": "https://heeeeeeeey.com/",
+    "name": "Heeeeeeeey",
+    "desc": "A man yells “hey” at you, forever, with tremendous enthusiasm."
+  },
+  {
+    "cat": "silly",
+    "url": "https://hackertyper.net/",
+    "name": "Hacker Typer",
+    "desc": "Mash any keys and watch convincing movie-hacker code stream across the screen."
+  },
+  {
+    "cat": "make",
+    "url": "https://zoomquilt.org/",
+    "name": "Zoomquilt",
+    "desc": "One painting that zooms inward forever, each scene melting into the next."
+  },
+  {
+    "cat": "make",
+    "url": "https://patatap.com/",
+    "name": "Patatap",
+    "desc": "Tap your keyboard or screen and every key plays a sound with its own burst of shapes."
+  },
+  {
+    "cat": "wander",
+    "url": "https://www.mapcrunch.com/",
+    "name": "MapCrunch",
+    "desc": "Drop into a random street somewhere on Earth and have a look around."
+  },
+  {
+    "cat": "sky",
+    "url": "https://earth.nullschool.net/",
+    "name": "Earth Wind Map",
+    "desc": "A living map of the wind curling around the whole planet, updated through the day."
+  },
+  {
+    "cat": "make",
+    "url": "https://weavesilk.com/",
+    "name": "Silk",
+    "desc": "Draw with glowing threads of light and end up with art you did not know you could make."
+  },
+  {
+    "cat": "games",
+    "url": "https://quickdraw.withgoogle.com/",
+    "name": "Quick, Draw!",
+    "desc": "You get twenty seconds to doodle something while the computer tries to guess what it is."
+  },
+  {
+    "cat": "silly",
+    "url": "https://omfgdogs.com/",
+    "name": "OMFG Dogs",
+    "desc": "Dogs run across a rainbow forever while a cheerful song plays. Volume on, worries off."
+  },
+  {
+    "cat": "silly",
+    "url": "https://make-everything-ok.com/",
+    "name": "Make Everything OK",
+    "desc": "One magic button that promises to make everything OK, with a progress bar to prove it."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.howmanypeopleareinspacerightnow.com/",
+    "name": "How Many People Are in Space Right Now?",
+    "desc": "Exactly what it says — the current headcount of humans off the planet, and who they are."
+  },
+  {
+    "cat": "silly",
+    "url": "https://www.boredbutton.com/",
+    "name": "The Bored Button",
+    "desc": "Another big friendly button that serves up a random entertaining website whenever boredom strikes."
+  },
+  {
+    "cat": "sky",
+    "url": "https://stellarium-web.org/",
+    "name": "Stellarium Web",
+    "desc": "A map of tonight’s night sky — drag around to find planets, constellations and satellites."
+  },
+  {
+    "cat": "listen",
+    "url": "https://mynoise.net/",
+    "name": "myNoise",
+    "desc": "Mix your own background soundscapes — rain, forests, cafés — tuned exactly how you like them."
+  },
+  {
+    "cat": "listen",
+    "url": "https://www.rainymood.com/",
+    "name": "Rainy Mood",
+    "desc": "Nothing but the sound of rain falling, for as long as you care to listen."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.futureme.org/",
+    "name": "FutureMe",
+    "desc": "Write a letter to yourself and have it delivered by email months or years from now."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.rrrgggbbb.com/",
+    "name": "RRR GGG BBB",
+    "desc": "A field of colour that shifts and shimmers as you move across it. Oddly hypnotic."
+  },
+  {
+    "cat": "listen",
+    "url": "https://www.radio.garden/",
+    "name": "Radio Garden",
+    "desc": "Spin a globe and listen in to live local radio stations from cities all over the world."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.worldometers.info/",
+    "name": "Worldometer",
+    "desc": "Counters ticking away in real time — births, books published, emails sent, all of it."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.windy.com/",
+    "name": "Windy",
+    "desc": "Beautiful animated weather maps showing wind, rain and storms anywhere on Earth."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.geoguessr.com/",
+    "name": "GeoGuessr",
+    "desc": "You are dropped somewhere on the planet — study the clues and guess where you are."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.sporcle.com/",
+    "name": "Sporcle",
+    "desc": "Trivia quizzes on every subject imaginable, from world capitals to cartoon theme songs."
+  },
+  {
+    "cat": "read",
+    "url": "https://xkcd.com/",
+    "name": "xkcd",
+    "desc": "Stick-figure comics about science, maths and the strange corners of everyday life."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.theonion.com/",
+    "name": "The Onion",
+    "desc": "Satirical news headlines so deadpan they occasionally fool people who should know better."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.clickhole.com/",
+    "name": "ClickHole",
+    "desc": "Absurd parodies of clickbait quizzes and listicles, taken to ridiculous extremes."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.boredpanda.com/",
+    "name": "Bored Panda",
+    "desc": "Feel-good stories, funny animal photos and creative projects from around the world."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.mentalfloss.com/",
+    "name": "Mental Floss",
+    "desc": "Trivia, history and “did you know” facts served in very snackable portions."
+  },
+  {
+    "cat": "silly",
+    "url": "https://www.screamintothevoid.com/",
+    "name": "Scream Into the Void",
+    "desc": "Type whatever is on your mind, launch it into space, and watch it drift away."
+  },
+  {
+    "cat": "silly",
+    "url": "https://www.fallingfalling.com/",
+    "name": "Falling Falling",
+    "desc": "Endlessly falling shapes in shifting colours — a tiny piece of internet art to zone out to."
+  },
+  {
+    "cat": "silly",
+    "url": "https://www.ihasabucket.com/",
+    "name": "I Has a Bucket",
+    "desc": "A walrus, a bucket, and one of the oldest jokes on the internet, preserved in amber."
+  },
+  {
+    "cat": "silly",
+    "url": "https://www.random.org/",
+    "name": "RANDOM.ORG",
+    "desc": "Truly random numbers, dice rolls and coin flips generated from atmospheric noise."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.randomlists.com/",
+    "name": "Random Lists",
+    "desc": "Generators for everything from random words and names to what to have for dinner."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.gutenberg.org/",
+    "name": "Project Gutenberg",
+    "desc": "Tens of thousands of free classic books to read or download, from Austen to Wells."
+  },
+  {
+    "cat": "sky",
+    "url": "https://apod.nasa.gov/apod/astropix.html",
+    "name": "NASA Astronomy Picture of the Day",
+    "desc": "One stunning photo of the universe every day, with a short explanation from an astronomer."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.daysoftheyear.com/",
+    "name": "Days of the Year",
+    "desc": "Find out what oddball celebration today is — there is almost always something."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.qwantz.com/",
+    "name": "Dinosaur Comics",
+    "desc": "The same six dinosaur panels every day, with brand-new jokes in the speech bubbles."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.explosm.net/",
+    "name": "Cyanide & Happiness",
+    "desc": "Short, sharp comic strips with a dark sense of humour and stick-figure charm."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.todayifoundout.com/",
+    "name": "Today I Found Out",
+    "desc": "Deep dives into the questions you never knew you had, from history to how things work."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.howstuffworks.com/",
+    "name": "HowStuffWorks",
+    "desc": "Clear, friendly explanations of everything from engines to the human brain."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.etymonline.com/",
+    "name": "Online Etymology Dictionary",
+    "desc": "Look up where any English word came from and follow its journey through the centuries."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.odditycentral.com/",
+    "name": "Oddity Central",
+    "desc": "True stories of the strange and marvellous from every corner of the globe."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.mcsweeneys.net/",
+    "name": "McSweeney’s",
+    "desc": "Witty short humour pieces and lists, written with a completely straight face."
+  },
+  {
+    "cat": "wander",
+    "url": "https://www.instantstreetview.com/",
+    "name": "Instant Street View",
+    "desc": "Type any address and instantly stand on that street, looking around."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.nytimes.com/games/wordle/index.html",
+    "name": "Wordle",
+    "desc": "The daily five-letter word puzzle — six guesses, one word, endless family arguments."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.buzzfeed.com/quizzes",
+    "name": "BuzzFeed Quizzes",
+    "desc": "Personality quizzes that will tell you which sandwich, decade or fictional character you are."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.timeanddate.com/",
+    "name": "timeanddate.com",
+    "desc": "Sunrise times, moon phases, countdowns and calendars for anywhere on Earth."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.poetryfoundation.org/",
+    "name": "Poetry Foundation",
+    "desc": "A huge library of poems to browse, plus a poem of the day to start your morning."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.rhymezone.com/",
+    "name": "RhymeZone",
+    "desc": "Find rhymes, near-rhymes and wordplay helpers for poems, songs and silly verses."
+  },
+  {
+    "cat": "listen",
+    "url": "https://www.freesound.org/",
+    "name": "Freesound",
+    "desc": "A vast library of recorded sounds — thunderstorms, church bells, creaking doors, everything."
+  },
+  {
+    "cat": "wander",
+    "url": "https://window-swap.com/",
+    "name": "WindowSwap",
+    "desc": "Look out of a stranger’s window somewhere in the world for a few quiet minutes."
+  },
+  {
+    "cat": "games",
+    "url": "https://littlealchemy2.com/",
+    "name": "Little Alchemy 2",
+    "desc": "Combine air, earth, fire and water to discover hundreds of new things, one mix at a time."
+  },
+  {
+    "cat": "make",
+    "url": "https://sandspiel.club/",
+    "name": "Sandspiel",
+    "desc": "A falling-sand playground where water, fire, plants and lava all react to each other."
+  },
+  {
+    "cat": "silly",
+    "url": "https://www.windows93.net/",
+    "name": "Windows 93",
+    "desc": "A fake retro computer desktop full of joke programs to poke around in."
+  },
+  {
+    "cat": "listen",
+    "url": "https://www.incredibox.com/",
+    "name": "Incredibox",
+    "desc": "Dress up a crew of beatboxers and layer their voices into your own little song."
+  },
+  {
+    "cat": "make",
+    "url": "https://musiclab.chromeexperiments.com/",
+    "name": "Chrome Music Lab",
+    "desc": "Playful experiments that let you make music by drawing, tapping and dragging."
+  },
+  {
+    "cat": "read",
+    "url": "https://publicdomainreview.org/",
+    "name": "The Public Domain Review",
+    "desc": "Curious old images, films and writings that now belong to everyone, beautifully presented."
+  },
+  {
+    "cat": "read",
+    "url": "https://archive.org/",
+    "name": "Internet Archive",
+    "desc": "A free library of books, films, music and old websites — the memory of the internet."
+  },
+  {
+    "cat": "read",
+    "url": "https://libraryofbabel.info/",
+    "name": "Library of Babel",
+    "desc": "A library containing every possible page of text — somewhere in it is this sentence."
+  },
+  {
+    "cat": "wander",
+    "url": "https://thetruesize.com/",
+    "name": "The True Size Of",
+    "desc": "Drag countries around the map and see how big they really are compared to each other."
+  },
+  {
+    "cat": "silly",
+    "url": "https://thispersondoesnotexist.com/",
+    "name": "This Person Does Not Exist",
+    "desc": "Every refresh invents a brand-new face of someone who has never lived."
+  },
+  {
+    "cat": "listen",
+    "url": "https://asoftmurmur.com/",
+    "name": "A Soft Murmur",
+    "desc": "Blend gentle background sounds — rain, thunder, birdsong — into your perfect calm."
+  },
+  {
+    "cat": "listen",
+    "url": "https://coffitivity.com/",
+    "name": "Coffitivity",
+    "desc": "The cosy murmur of a coffee shop, for people who think best with a little bustle."
+  },
+  {
+    "cat": "listen",
+    "url": "https://www.radiooooo.com/",
+    "name": "Radiooooo",
+    "desc": "Pick a country and a decade, and hear what the radio sounded like there and then."
+  },
+  {
+    "cat": "sky",
+    "url": "https://explore.org/livecams",
+    "name": "Explore.org Live Cams",
+    "desc": "Live cameras watching bears, eagles, pandas and other animals going about their day."
+  },
+  {
+    "cat": "sky",
+    "url": "https://images.nasa.gov/",
+    "name": "NASA Image Library",
+    "desc": "Search decades of space photography, from Apollo to the newest telescopes."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.inaturalist.org/",
+    "name": "iNaturalist",
+    "desc": "See what plants and animals people are spotting near you, and help identify them."
+  },
+  {
+    "cat": "read",
+    "url": "https://kottke.org/",
+    "name": "kottke.org",
+    "desc": "One person’s long-running collection of the most interesting links on the web."
+  },
+  {
+    "cat": "read",
+    "url": "https://boingboing.net/",
+    "name": "Boing Boing",
+    "desc": "A directory of mostly wonderful things — gadgets, art, science and cheerful oddities."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.neatorama.com/",
+    "name": "Neatorama",
+    "desc": "Neat facts, clever inventions and stories that make you say “huh, would you look at that.”"
+  },
+  {
+    "cat": "read",
+    "url": "https://www.damninteresting.com/",
+    "name": "Damn Interesting",
+    "desc": "Obscure true stories from science and history, told properly and at length."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.themarginalian.org/",
+    "name": "The Marginalian",
+    "desc": "Thoughtful essays weaving together books, science, art and the examined life."
+  },
+  {
+    "cat": "read",
+    "url": "https://waitbutwhy.com/",
+    "name": "Wait But Why",
+    "desc": "Long, funny, stick-figure illustrated deep dives into how the world really works."
+  },
+  {
+    "cat": "read",
+    "url": "https://pudding.cool/",
+    "name": "The Pudding",
+    "desc": "Visual essays that turn data about culture and everyday life into something you can play with."
+  },
+  {
+    "cat": "read",
+    "url": "https://informationisbeautiful.net/",
+    "name": "Information Is Beautiful",
+    "desc": "Charts and diagrams that make complicated subjects suddenly, satisfyingly clear."
+  },
+  {
+    "cat": "read",
+    "url": "https://what-if.xkcd.com/",
+    "name": "What If?",
+    "desc": "Serious scientific answers to absurd hypothetical questions, like draining the oceans."
+  },
+  {
+    "cat": "read",
+    "url": "https://en.wikipedia.org/wiki/Special:Random",
+    "name": "Wikipedia Random Article",
+    "desc": "One click, one completely random encyclopedia article. You will learn something odd."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.instructables.com/",
+    "name": "Instructables",
+    "desc": "Step-by-step projects for building, cooking, sewing and tinkering just about anything."
+  },
+  {
+    "cat": "make",
+    "url": "https://hackaday.com/",
+    "name": "Hackaday",
+    "desc": "Ingenious homemade gadgets and electronics projects from tinkerers everywhere."
+  },
+  {
+    "cat": "games",
+    "url": "https://play2048.co/",
+    "name": "2048",
+    "desc": "Slide numbered tiles together to double them — simple to start, hard to put down."
+  },
+  {
+    "cat": "games",
+    "url": "https://semantle.com/",
+    "name": "Semantle",
+    "desc": "Guess the secret word by how close your guesses are in meaning, not spelling."
+  },
+  {
+    "cat": "games",
+    "url": "https://contexto.me/",
+    "name": "Contexto",
+    "desc": "A daily word game where each guess tells you how near you are to the hidden word."
+  },
+  {
+    "cat": "games",
+    "url": "https://globle-game.com/",
+    "name": "Globle",
+    "desc": "Guess the mystery country and the globe glows hotter as your guesses get closer."
+  },
+  {
+    "cat": "games",
+    "url": "https://worldle.teuteuf.fr/",
+    "name": "Worldle",
+    "desc": "Name the country from its silhouette alone, with distance hints after each guess."
+  },
+  {
+    "cat": "games",
+    "url": "https://squaredle.app/",
+    "name": "Squaredle",
+    "desc": "A daily word-search puzzle where you swipe through letters to find every hidden word."
+  },
+  {
+    "cat": "make",
+    "url": "https://drawing.garden/",
+    "name": "Drawing Garden",
+    "desc": "Drag your finger and flowers, leaves and little creatures sprout where you touch."
+  },
+  {
+    "cat": "make",
+    "url": "https://jacksonpollock.org/",
+    "name": "Jackson Pollock",
+    "desc": "Splatter paint across a canvas with your mouse and make your own abstract masterpiece."
+  },
+  {
+    "cat": "silly",
+    "url": "https://nyan.cat/",
+    "name": "Nyan Cat",
+    "desc": "A cat with a toaster-pastry body flies through space leaving a rainbow, as it has since 2011."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.nationalgeographic.com/animals",
+    "name": "National Geographic Animals",
+    "desc": "Stunning animal photography and stories from the natural world."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.bbc.com/future",
+    "name": "BBC Future",
+    "desc": "Science, nature and big-idea features from the BBC, written for curious minds."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.newscientist.com/",
+    "name": "New Scientist",
+    "desc": "The week’s science news explained clearly, from black holes to human behaviour."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.sciencenews.org/",
+    "name": "Science News",
+    "desc": "Short, trustworthy reports on the latest discoveries across every field of science."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.space.com/",
+    "name": "Space.com",
+    "desc": "Rocket launches, planet news and guides to what you can see in the night sky."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.esa.int/",
+    "name": "European Space Agency",
+    "desc": "Missions, images and stories from Europe’s voyages beyond Earth."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.jpl.nasa.gov/",
+    "name": "NASA Jet Propulsion Laboratory",
+    "desc": "The people who land robots on Mars share their missions, images and discoveries."
+  },
+  {
+    "cat": "wander",
+    "url": "https://www.nps.gov/",
+    "name": "National Park Service",
+    "desc": "Explore America’s national parks — trails, wildlife, history and trip ideas."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.fws.gov/",
+    "name": "U.S. Fish & Wildlife Service",
+    "desc": "News and refuges dedicated to protecting wild animals and the places they live."
+  },
+  {
+    "cat": "wander",
+    "url": "https://www.alltrails.com/",
+    "name": "AllTrails",
+    "desc": "Find a hiking trail near you, with maps, photos and reviews from other walkers."
+  },
+  {
+    "cat": "wander",
+    "url": "https://www.komoot.com/",
+    "name": "Komoot",
+    "desc": "Plan walking and cycling adventures and discover routes other people love."
+  },
+  {
+    "cat": "wander",
+    "url": "https://www.openstreetmap.org/",
+    "name": "OpenStreetMap",
+    "desc": "A free map of the whole world, built and updated by volunteers everywhere."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.livescience.com/",
+    "name": "Live Science",
+    "desc": "News and explainers about animals, space, health and the planet."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.popsci.com/",
+    "name": "Popular Science",
+    "desc": "Inventions, experiments and the science behind everyday things."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.scientificamerican.com/",
+    "name": "Scientific American",
+    "desc": "Long-running science writing on research, minds and the universe."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.wordhippo.com/",
+    "name": "WordHippo",
+    "desc": "Find synonyms, antonyms, rhymes and translations in one handy place."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.wordnik.com/",
+    "name": "Wordnik",
+    "desc": "Definitions, examples and odd facts about English words."
+  },
+  {
+    "cat": "wander",
+    "url": "https://www.earthcam.com/",
+    "name": "EarthCam",
+    "desc": "Live cameras looking out on famous streets, beaches and skylines."
+  },
+  {
+    "cat": "wander",
+    "url": "https://www.skylinewebcams.com/",
+    "name": "Skyline Webcams",
+    "desc": "Live views from cities, harbours and mountain towns around the globe."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.lightningmaps.org/",
+    "name": "LightningMaps",
+    "desc": "See lightning strikes appear on a map almost as they happen."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.heavens-above.com/",
+    "name": "Heavens-Above",
+    "desc": "Find out when satellites and the space station pass over your town."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.nasa.gov/spot-the-station/",
+    "name": "Spot the Station",
+    "desc": "NASA's guide to catching the International Space Station overhead."
+  },
+  {
+    "cat": "sky",
+    "url": "https://science.nasa.gov/eyes/",
+    "name": "NASA Eyes",
+    "desc": "Explore planets, spacecraft and asteroids in interactive 3D."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.planetary.org/",
+    "name": "The Planetary Society",
+    "desc": "Space exploration news, missions and ways to get involved."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.spaceweather.com/",
+    "name": "SpaceWeather",
+    "desc": "Solar flares, auroras and other weather happening beyond Earth."
+  },
+  {
+    "cat": "sky",
+    "url": "https://earthquake.usgs.gov/earthquakes/map/",
+    "name": "USGS Earthquake Map",
+    "desc": "A live map of recent earthquakes around the planet."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.volcanodiscovery.com/",
+    "name": "VolcanoDiscovery",
+    "desc": "Volcano news, photos and eruption updates from worldwide."
+  },
+  {
+    "cat": "sky",
+    "url": "https://ebird.org/",
+    "name": "eBird",
+    "desc": "See which birds people are spotting near you and far away."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.audubon.org/",
+    "name": "Audubon",
+    "desc": "Bird stories, photography and conservation news."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.montereybayaquarium.org/",
+    "name": "Monterey Bay Aquarium",
+    "desc": "Sea otters, jellyfish and live ocean cameras from California."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.tate.org.uk/",
+    "name": "Tate",
+    "desc": "British and international modern art to explore from home."
+  },
+  {
+    "cat": "wander",
+    "url": "https://artsandculture.google.com/",
+    "name": "Google Arts & Culture",
+    "desc": "Zoom into artworks and wander virtual museums across the globe."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.loc.gov/",
+    "name": "Library of Congress",
+    "desc": "Maps, photos, manuscripts and recordings from America's library."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.archives.gov/",
+    "name": "National Archives",
+    "desc": "Historic documents and records, including founding-era treasures."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.oldbookillustrations.com/",
+    "name": "Old Book Illustrations",
+    "desc": "Beautiful engravings rescued from centuries-old books."
+  },
+  {
+    "cat": "read",
+    "url": "https://openlibrary.org/",
+    "name": "Open Library",
+    "desc": "A catalogue aiming to list every book ever published."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.poets.org/",
+    "name": "Academy of American Poets",
+    "desc": "Poems, poet biographies and a poem for every mood."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.behindthename.com/",
+    "name": "Behind the Name",
+    "desc": "The meanings and histories behind first names from many cultures."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.familysearch.org/",
+    "name": "FamilySearch",
+    "desc": "Genealogy records and tools for tracing your family story."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.jigsawplanet.com/",
+    "name": "Jigsaw Planet",
+    "desc": "Turn photos into online jigsaw puzzles of any difficulty."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.coolmathgames.com/",
+    "name": "Cool Math Games",
+    "desc": "Logic and maths games that are sneakily good fun."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.funbrain.com/",
+    "name": "Funbrain",
+    "desc": "Games, books and videos that make learning feel like play."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.sciencekids.co.nz/",
+    "name": "Science Kids",
+    "desc": "Experiments, facts and games about how the world works."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.drawastickman.com/",
+    "name": "Draw a Stickman",
+    "desc": "Draw a little hero and watch your sketch come to life."
+  },
+  {
+    "cat": "listen",
+    "url": "https://www.audiotool.com/",
+    "name": "Audiotool",
+    "desc": "A music studio in your browser for building electronic tracks."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.autodraw.com/",
+    "name": "AutoDraw",
+    "desc": "Doodle roughly and watch the computer tidy it into neat clip art."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.kleki.com/",
+    "name": "Kleki",
+    "desc": "A simple, satisfying painting canvas right in your browser."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.photopea.com/",
+    "name": "Photopea",
+    "desc": "A powerful photo editor that runs entirely in the browser."
+  },
+  {
+    "cat": "games",
+    "url": "https://play.typeracer.com/",
+    "name": "TypeRacer",
+    "desc": "Race other typists by typing quotations as fast as you can."
+  },
+  {
+    "cat": "games",
+    "url": "https://monkeytype.com/",
+    "name": "Monkeytype",
+    "desc": "A clean, customisable typing test for speed demons."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.humanbenchmark.com/",
+    "name": "Human Benchmark",
+    "desc": "Test your reaction time, memory and aim against everyone else."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.seterra.com/",
+    "name": "Seterra",
+    "desc": "Learn countries, capitals, flags and rivers through map quizzes."
+  },
+  {
+    "cat": "wander",
+    "url": "https://www.roadsideamerica.com/",
+    "name": "Roadside America",
+    "desc": "A loving catalogue of quirky roadside attractions across the US."
+  },
+  {
+    "cat": "wander",
+    "url": "https://www.amusingplanet.com/",
+    "name": "Amusing Planet",
+    "desc": "Odd places, clever inventions and curious corners of Earth."
+  },
+  {
+    "cat": "wander",
+    "url": "https://www.lonelyplanet.com/",
+    "name": "Lonely Planet",
+    "desc": "Travel inspiration and guides to places near and far."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.kingarthurbaking.com/",
+    "name": "King Arthur Baking",
+    "desc": "Baking recipes and know-how from flour-obsessed experts."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.thedodo.com/",
+    "name": "The Dodo",
+    "desc": "Heart-warming animal rescue stories and videos."
+  },
+  {
+    "cat": "silly",
+    "url": "https://icanhas.cheezburger.com/",
+    "name": "Cheezburger",
+    "desc": "Cat memes and funny animal pictures, an internet institution."
+  },
+  {
+    "cat": "silly",
+    "url": "https://random.dog/",
+    "name": "Random Dog",
+    "desc": "A different good dog appears with every refresh."
+  },
+  {
+    "cat": "silly",
+    "url": "https://randomfox.ca/",
+    "name": "Random Fox",
+    "desc": "One charming fox photograph after another, on demand."
+  },
+  {
+    "cat": "listen",
+    "url": "https://www.kexp.org/",
+    "name": "KEXP",
+    "desc": "Seattle's beloved listener-powered radio, streaming worldwide."
+  },
+  {
+    "cat": "listen",
+    "url": "https://www.wfmu.org/",
+    "name": "WFMU",
+    "desc": "Freeform radio where DJs play absolutely anything they like."
+  },
+  {
+    "cat": "listen",
+    "url": "https://somafm.com/",
+    "name": "SomaFM",
+    "desc": "Listener-supported internet radio channels for every mood."
+  },
+  {
+    "cat": "listen",
+    "url": "https://www.nts.live/",
+    "name": "NTS Radio",
+    "desc": "Eclectic music broadcasts from DJs around the world."
+  },
+  {
+    "cat": "listen",
+    "url": "https://bandcamp.com/",
+    "name": "Bandcamp",
+    "desc": "Discover independent music and support artists directly."
+  },
+  {
+    "cat": "listen",
+    "url": "https://www.setlist.fm/",
+    "name": "setlist.fm",
+    "desc": "Concert setlists past and present, kept by fans."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.thisiscolossal.com/",
+    "name": "Colossal",
+    "desc": "Art, design and visual culture that makes you stop and stare."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.dezeen.com/",
+    "name": "Dezeen",
+    "desc": "Architecture and design news with gorgeous photography."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.itsnicethat.com/",
+    "name": "It's Nice That",
+    "desc": "Creative work and the people behind it, celebrated daily."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.wikiart.org/",
+    "name": "WikiArt",
+    "desc": "A browsable encyclopedia of paintings and artists through history."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.smbc-comics.com/",
+    "name": "Saturday Morning Breakfast Cereal",
+    "desc": "One-panel comics about science, philosophy and silliness."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.questionablecontent.net/",
+    "name": "Questionable Content",
+    "desc": "A long-running comic about friends, robots and indie music."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.thefarside.com/",
+    "name": "The Far Side",
+    "desc": "Gary Larson's beloved single-panel absurdity, officially online."
+  },
+  {
+    "cat": "read",
+    "url": "https://phdcomics.com/",
+    "name": "PHD Comics",
+    "desc": "Graduate school life, drawn with painful accuracy."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.theawkwardyeti.com/",
+    "name": "The Awkward Yeti",
+    "desc": "Heart and Brain argue their way through everyday life."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.buttersafe.com/",
+    "name": "Buttersafe",
+    "desc": "Gentle, odd little comics updated twice a week."
+  },
+  {
+    "cat": "silly",
+    "url": "https://www.zombo.com/",
+    "name": "Zombo.com",
+    "desc": "You can do anything at Zombo.com. Anything at all."
+  },
+  {
+    "cat": "listen",
+    "url": "https://www.noisli.com/",
+    "name": "Noisli",
+    "desc": "Mix rain, wind, leaves and café sounds into background calm."
+  },
+  {
+    "cat": "listen",
+    "url": "https://www.ambient-mixer.com/",
+    "name": "Ambient Mixer",
+    "desc": "Build soundscapes from libraries of atmosphere recordings."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.hemingwayapp.com/",
+    "name": "Hemingway Editor",
+    "desc": "Paste your writing and see how bold and clear it reads."
+  },
+  {
+    "cat": "sky",
+    "url": "https://phet.colorado.edu/",
+    "name": "PhET Simulations",
+    "desc": "Play with physics, chemistry and maths simulations for free."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.exploratorium.edu/",
+    "name": "Exploratorium",
+    "desc": "Hands-on science exhibits and tinkering ideas from San Francisco."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.quantamagazine.org/",
+    "name": "Quanta Magazine",
+    "desc": "Deep, readable reporting on maths and fundamental science."
+  },
+  {
+    "cat": "sky",
+    "url": "https://home.cern/",
+    "name": "CERN",
+    "desc": "The particle physics lab probing what the universe is made of."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.eso.org/",
+    "name": "European Southern Observatory",
+    "desc": "Giant telescopes and stunning images of the southern sky."
+  },
+  {
+    "cat": "sky",
+    "url": "https://science.nasa.gov/mission/webb/",
+    "name": "Webb Telescope",
+    "desc": "Images and news from the James Webb Space Telescope."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.universetoday.com/",
+    "name": "Universe Today",
+    "desc": "Space news and astronomy explained for everyone."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.iflscience.com/",
+    "name": "IFL Science",
+    "desc": "Science stories with humour and a sense of wonder."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.birdlife.org/",
+    "name": "BirdLife International",
+    "desc": "Protecting birds and the places they need worldwide."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.rspb.org.uk/",
+    "name": "RSPB",
+    "desc": "British birdwatching, reserves and conservation."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.almanac.com/",
+    "name": "The Old Farmer's Almanac",
+    "desc": "Weather lore, gardening tips and seasonal wisdom since 1792."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.weather.gov/",
+    "name": "National Weather Service",
+    "desc": "Official US forecasts, warnings and weather maps."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.metoffice.gov.uk/",
+    "name": "Met Office",
+    "desc": "UK weather forecasts and climate science."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.ted.com/",
+    "name": "TED",
+    "desc": "Short talks by fascinating people on almost any idea."
+  },
+  {
+    "cat": "read",
+    "url": "https://ocw.mit.edu/",
+    "name": "MIT OpenCourseWare",
+    "desc": "Real MIT course materials, open to anyone curious."
+  },
+  {
+    "cat": "wander",
+    "url": "https://www.nationaltrust.org.uk/",
+    "name": "National Trust",
+    "desc": "Historic houses, gardens and coastline across the UK."
+  },
+  {
+    "cat": "wander",
+    "url": "https://www.english-heritage.org.uk/",
+    "name": "English Heritage",
+    "desc": "Castles, abbeys and historic places to explore in England."
+  },
+  {
+    "cat": "sky",
+    "url": "https://sandiegozoowildlifealliance.org/",
+    "name": "San Diego Zoo",
+    "desc": "Animals, habitats and conservation from a famous zoo."
+  },
+  {
+    "cat": "sky",
+    "url": "https://nationalzoo.si.edu/",
+    "name": "Smithsonian National Zoo",
+    "desc": "Pandas, elephants and live animal cameras in Washington DC."
+  },
+  {
+    "cat": "games",
+    "url": "https://itch.io/",
+    "name": "itch.io",
+    "desc": "A marketplace full of inventive independent games."
+  },
+  {
+    "cat": "games",
+    "url": "https://poki.com/",
+    "name": "Poki",
+    "desc": "Free browser games for a quick five-minute break."
+  },
+  {
+    "cat": "listen",
+    "url": "https://www.bbc.co.uk/sounds",
+    "name": "BBC Sounds",
+    "desc": "Radio, podcasts and music from across the BBC."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.aurora-service.eu/",
+    "name": "Aurora Service",
+    "desc": "Forecasts for seeing the northern lights in Europe."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.spaceweather.gov/",
+    "name": "Space Weather Prediction Center",
+    "desc": "Official forecasts for solar storms and auroras."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.goodreads.com/",
+    "name": "Goodreads",
+    "desc": "Track your reading and find your next favourite book."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.sudoku.com/",
+    "name": "Sudoku.com",
+    "desc": "A fresh sudoku puzzle whenever you fancy one."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.piskelapp.com/",
+    "name": "Piskel",
+    "desc": "Create animated sprites and pixel art in your browser."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.keybr.com/",
+    "name": "keybr",
+    "desc": "Typing practice that adapts to the letters you fumble."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.10fastfingers.com/",
+    "name": "10FastFingers",
+    "desc": "How many words can you type in one minute?"
+  },
+  {
+    "cat": "read",
+    "url": "https://www.bonappetit.com/",
+    "name": "Bon Appétit",
+    "desc": "Recipes, cooking tips and restaurant culture."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.oceana.org/",
+    "name": "Oceana",
+    "desc": "Campaigns and science to protect the world's oceans."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.georgiaaquarium.org/",
+    "name": "Georgia Aquarium",
+    "desc": "Whale sharks, belugas and ocean life in Atlanta."
+  },
+  {
+    "cat": "silly",
+    "url": "https://shibe.online/",
+    "name": "Shibe Online",
+    "desc": "An endless supply of shiba inu photographs."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.gunnerkrigg.com/",
+    "name": "Gunnerkrigg Court",
+    "desc": "A beautifully drawn comic of school, science and myth."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.wondermark.com/",
+    "name": "Wondermark",
+    "desc": "Victorian illustrations remixed into dry, witty comics."
+  },
+  {
+    "cat": "listen",
+    "url": "https://www.brain.fm/",
+    "name": "Brain.fm",
+    "desc": "Music designed to help you focus, relax or sleep."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.butterfly-conservation.org/",
+    "name": "Butterfly Conservation",
+    "desc": "Protecting butterflies and moths across the UK."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.woodlandtrust.org.uk/",
+    "name": "Woodland Trust",
+    "desc": "Ancient woods, trees and wildlife in the UK."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.nybg.org/",
+    "name": "New York Botanical Garden",
+    "desc": "Gardens, plant science and seasonal displays in the Bronx."
+  },
+  {
+    "cat": "silly",
+    "url": "https://bongo.cat/",
+    "name": "Bongo Cat",
+    "desc": "Tap your keys and a very serious cat drums along on bongos, piano and more."
+  },
+  {
+    "cat": "listen",
+    "url": "https://purrli.com/",
+    "name": "Purrli",
+    "desc": "A purring cat in your browser — adjust the purr until it is exactly right."
+  },
+  {
+    "cat": "silly",
+    "url": "https://isitchristmas.com/",
+    "name": "Is It Christmas?",
+    "desc": "One question, one honest answer, updated daily. No spoilers."
+  },
+  {
+    "cat": "silly",
+    "url": "https://www.pixelthoughts.co/",
+    "name": "Pixel Thoughts",
+    "desc": "Put a worry in a star and watch it shrink into the universe for sixty seconds."
+  },
+  {
+    "cat": "silly",
+    "url": "https://www.ismycomputeron.com/",
+    "name": "Is My Computer On?",
+    "desc": "Finally, a definitive answer to technology's most pressing question."
+  },
+  {
+    "cat": "make",
+    "url": "https://coolors.co/",
+    "name": "Coolors",
+    "desc": "Press the spacebar and generate colour palettes until one makes you happy."
+  },
+  {
+    "cat": "make",
+    "url": "https://jspaint.app/",
+    "name": "JS Paint",
+    "desc": "The classic paint program from old computers, lovingly rebuilt in your browser."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.sketch.io/sketchpad/",
+    "name": "Sketchpad",
+    "desc": "Draw, paint and stamp your way to a masterpiece, no software required."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.wordclouds.com/",
+    "name": "WordClouds",
+    "desc": "Turn any text into a cloud of words shaped like a heart, a cat, anything."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.dafont.com/",
+    "name": "DaFont",
+    "desc": "Thousands of free fonts, from elegant scripts to gloriously silly display type."
+  },
+  {
+    "cat": "make",
+    "url": "https://fonts.google.com/",
+    "name": "Google Fonts",
+    "desc": "Browse and try out hundreds of free typefaces for your next project."
+  },
+  {
+    "cat": "listen",
+    "url": "https://www.beepbox.co/",
+    "name": "BeepBox",
+    "desc": "Sketch a chiptune melody on a grid and share it with a single link."
+  },
+  {
+    "cat": "listen",
+    "url": "https://tonematrix.audiotool.com/",
+    "name": "Tonematrix",
+    "desc": "Click squares in a grid and a gentle musical loop builds itself."
+  },
+  {
+    "cat": "listen",
+    "url": "https://musicmap.info/",
+    "name": "Musicmap",
+    "desc": "A sprawling family tree showing how popular music genres grew from each other."
+  },
+  {
+    "cat": "listen",
+    "url": "https://freemusicarchive.org/",
+    "name": "Free Music Archive",
+    "desc": "Free-to-download music from independent artists across every genre imaginable."
+  },
+  {
+    "cat": "listen",
+    "url": "https://www.bandlab.com/",
+    "name": "BandLab",
+    "desc": "A recording studio in your browser for making and sharing your own tracks."
+  },
+  {
+    "cat": "listen",
+    "url": "https://soundcloud.com/",
+    "name": "SoundCloud",
+    "desc": "Hear what independent musicians, podcasters and bedroom producers are making."
+  },
+  {
+    "cat": "listen",
+    "url": "https://www.last.fm/",
+    "name": "Last.fm",
+    "desc": "Track what you listen to and get recommendations based on your actual taste."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.crazygames.com/",
+    "name": "CrazyGames",
+    "desc": "A big arcade of free browser games, from racing to puzzles to .io battles."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.funtrivia.com/",
+    "name": "Fun Trivia",
+    "desc": "Quizzes and trivia games on everything from geography to cartoon theme songs."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.framed.wtf/",
+    "name": "Framed",
+    "desc": "Guess the film from a single frame, with a new movie to identify every day."
+  },
+  {
+    "cat": "games",
+    "url": "https://pokedoku.com/",
+    "name": "PokeDoku",
+    "desc": "A daily grid puzzle where every square needs the right kind of Pokemon."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.flagle.io/",
+    "name": "Flagle",
+    "desc": "Guess the country from its flag, revealed piece by piece with each try."
+  },
+  {
+    "cat": "games",
+    "url": "https://travle.earth/",
+    "name": "Travle",
+    "desc": "Get from one country to another by naming the countries in between."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.countryle.com/",
+    "name": "Countryle",
+    "desc": "A daily mystery country, with clues about hemisphere, continent and neighbours."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.foodguessr.com/",
+    "name": "FoodGuessr",
+    "desc": "Look at a dish and guess which country it comes from. Come hungry."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.openguessr.com/",
+    "name": "OpenGuessr",
+    "desc": "Free geography guessing — you are somewhere on Earth, so where exactly?"
+  },
+  {
+    "cat": "wander",
+    "url": "https://www.seat61.com/",
+    "name": "The Man in Seat 61",
+    "desc": "How to travel the world by train, explained route by route with love."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.suncalc.org/",
+    "name": "SunCalc",
+    "desc": "See where the sun rises, sets and casts shadows for any place and date."
+  },
+  {
+    "cat": "wander",
+    "url": "https://www.geograph.org.uk/",
+    "name": "Geograph",
+    "desc": "Volunteers photographing every corner of Britain and Ireland, square by square."
+  },
+  {
+    "cat": "wander",
+    "url": "https://earth.google.com/web/",
+    "name": "Google Earth",
+    "desc": "Fly over mountains, cities and your own street from a spinning globe."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.nhm.ac.uk/",
+    "name": "Natural History Museum",
+    "desc": "Dinosaurs, a giant blue whale and wonders of the natural world in London."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.rijksmuseum.nl/",
+    "name": "Rijksmuseum",
+    "desc": "Dutch masterpieces from Amsterdam, including Rembrandt's Night Watch."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.vangoghmuseum.nl/",
+    "name": "Van Gogh Museum",
+    "desc": "The world's largest collection of Van Gogh paintings, sunflowers included."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.nationalgallery.org.uk/",
+    "name": "The National Gallery",
+    "desc": "Centuries of European painting on London's Trafalgar Square."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.vam.ac.uk/",
+    "name": "V&A Museum",
+    "desc": "Art, design and fashion through the ages at the Victoria and Albert Museum."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.getty.edu/",
+    "name": "Getty",
+    "desc": "Art collections, gardens and conservation work high above Los Angeles."
+  },
+  {
+    "cat": "sky",
+    "url": "https://airandspace.si.edu/",
+    "name": "National Air and Space Museum",
+    "desc": "Aeroplanes, rockets and the story of humans learning to fly."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.rhs.org.uk/",
+    "name": "Royal Horticultural Society",
+    "desc": "Gardening advice, flower shows and plant know-how from the RHS."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.longwoodgardens.org/",
+    "name": "Longwood Gardens",
+    "desc": "Fountains, conservatories and over a thousand acres of gardens in Pennsylvania."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.bbg.org/",
+    "name": "Brooklyn Botanic Garden",
+    "desc": "Cherry blossoms, a Japanese garden and green calm in the middle of Brooklyn."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.nature.org/",
+    "name": "The Nature Conservancy",
+    "desc": "Protecting lands and waters around the world, project by project."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.wcs.org/",
+    "name": "Wildlife Conservation Society",
+    "desc": "The people behind the Bronx Zoo, working to save wildlife worldwide."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.memrise.com/",
+    "name": "Memrise",
+    "desc": "Learn a language with videos of real people actually speaking it."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.pbskids.org/",
+    "name": "PBS KIDS",
+    "desc": "Games and shows with beloved characters, made for curious young minds."
+  },
+  {
+    "cat": "sky",
+    "url": "https://aqua.org/",
+    "name": "National Aquarium",
+    "desc": "Sharks, puffins and a rainforest under a glass pyramid in Baltimore."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.neaq.org/",
+    "name": "New England Aquarium",
+    "desc": "Penguins, sea turtles and Myrtle the giant green sea turtle in Boston."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.stlzoo.org/",
+    "name": "Saint Louis Zoo",
+    "desc": "One of America's great free zoos, home to penguins, apes and hippos."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.oregonzoo.org/",
+    "name": "Oregon Zoo",
+    "desc": "Elephants, condors and conservation work in the hills above Portland."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.spacex.com/",
+    "name": "SpaceX",
+    "desc": "Rockets that land themselves and missions aimed at the Moon and Mars."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.seti.org/",
+    "name": "SETI Institute",
+    "desc": "Scientists listening for signs of life beyond Earth, and explaining how."
+  },
+  {
+    "cat": "sky",
+    "url": "https://earthsky.org/",
+    "name": "EarthSky",
+    "desc": "Tonight's sky, space news and the natural world, updated daily."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.solarham.net/",
+    "name": "SolarHam",
+    "desc": "Solar flares, sunspots and aurora forecasts for space weather watchers."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.writersdigest.com/",
+    "name": "Writer's Digest",
+    "desc": "Craft advice, prompts and encouragement for people who write."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.webtoons.com/",
+    "name": "WEBTOON",
+    "desc": "Scroll through comics and manga made for phones, episode by episode."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.penny-arcade.com/",
+    "name": "Penny Arcade",
+    "desc": "The long-running comic about games, gamers and glorious nonsense."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.girlgeniusonline.com/",
+    "name": "Girl Genius",
+    "desc": "A gaslamp fantasy comic of mad science, airships and adventure."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.lackadaisy.com/",
+    "name": "Lackadaisy",
+    "desc": "Prohibition-era cats running a speakeasy, drawn in gorgeous detail."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.awkwardzombie.com/",
+    "name": "Awkward Zombie",
+    "desc": "Video game logic taken to its silliest conclusion, one comic at a time."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.goodnewsnetwork.org/",
+    "name": "Good News Network",
+    "desc": "A daily dose of stories that prove the world is not all bad."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.sunnyskyz.com/",
+    "name": "Sunny Skyz",
+    "desc": "Uplifting stories and good news gathered from around the world."
+  },
+  {
+    "cat": "silly",
+    "url": "https://www.cracked.com/",
+    "name": "Cracked",
+    "desc": "Comedy lists and articles about movies, history and human absurdity."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.justwatch.com/",
+    "name": "JustWatch",
+    "desc": "Find out which streaming service has the film you want to watch tonight."
+  },
+  {
+    "cat": "read",
+    "url": "https://standardebooks.org/",
+    "name": "Standard Ebooks",
+    "desc": "Beautifully typeset free ebooks of classic literature, made by volunteers."
+  },
+  {
+    "cat": "read",
+    "url": "https://archiveofourown.org/",
+    "name": "Archive of Our Own",
+    "desc": "A vast, fan-run library of fan fiction for every fandom imaginable."
+  },
+  {
+    "cat": "read",
+    "url": "https://lithub.com/",
+    "name": "Literary Hub",
+    "desc": "Essays, excerpts and bookish news for people who love reading."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.bbcgoodfood.com/",
+    "name": "BBC Good Food",
+    "desc": "Reliable recipes for weeknights, baking projects and everything between."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.smittenkitchen.com/",
+    "name": "Smitten Kitchen",
+    "desc": "Fearless cooking from a tiny New York kitchen, with recipes that work."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.supercook.com/",
+    "name": "SuperCook",
+    "desc": "Tell it what is in your fridge and it finds recipes you can make."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.myfridgefood.com/",
+    "name": "MyFridgeFood",
+    "desc": "Tick off the ingredients you have and get dinner ideas in return."
+  },
+  {
+    "cat": "read",
+    "url": "https://thewoksoflife.com/",
+    "name": "The Woks of Life",
+    "desc": "Chinese home cooking explained by a family who clearly loves feeding people."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.knitty.com/",
+    "name": "Knitty",
+    "desc": "Free knitting patterns and articles, published with wit since 2002."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.makezine.com/",
+    "name": "Make:",
+    "desc": "DIY projects, maker faires and ingenious things people build at home."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.adafruit.com/",
+    "name": "Adafruit",
+    "desc": "Electronics kits, tutorials and open-source hardware for tinkerers."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.tinkercad.com/",
+    "name": "Tinkercad",
+    "desc": "Design 3D models, circuits and code blocks right in your browser."
+  },
+  {
+    "cat": "make",
+    "url": "https://krita.org/",
+    "name": "Krita",
+    "desc": "A free painting program made by artists, for comics and illustration."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.duolingo.com/",
+    "name": "Duolingo",
+    "desc": "Bite-size language lessons with a very persistent green owl."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.brilliant.org/",
+    "name": "Brilliant",
+    "desc": "Learn maths, science and computing by solving interactive puzzles."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.wolframalpha.com/",
+    "name": "WolframAlpha",
+    "desc": "Ask factual questions and get computed answers, from maths to nutrition."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.desmos.com/",
+    "name": "Desmos",
+    "desc": "A beautiful graphing calculator that makes maths feel like play."
+  },
+  {
+    "cat": "make",
+    "url": "https://www.geogebra.org/",
+    "name": "GeoGebra",
+    "desc": "Interactive geometry, algebra and calculus tools for exploring maths."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.vocabulary.com/",
+    "name": "Vocabulary.com",
+    "desc": "Learn words properly, with examples that actually stick in your mind."
+  },
+  {
+    "cat": "games",
+    "url": "https://www.freerice.com/",
+    "name": "Freerice",
+    "desc": "Answer questions and grains of rice are donated to fight hunger."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.ducksters.com/",
+    "name": "Ducksters",
+    "desc": "History, science and geography explained clearly for students."
+  },
+  {
+    "cat": "sky",
+    "url": "https://kids.nationalgeographic.com/",
+    "name": "Nat Geo Kids",
+    "desc": "Animal facts, games and weird-but-true trivia for young explorers."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.snopes.com/",
+    "name": "Snopes",
+    "desc": "Checking urban legends, viral claims and too-good-to-be-true stories."
+  },
+  {
+    "cat": "read",
+    "url": "https://wordsmith.org/",
+    "name": "Wordsmith",
+    "desc": "A word a day, anagrams and a community that loves language."
+  },
+  {
+    "cat": "read",
+    "url": "https://dictionary.cambridge.org/",
+    "name": "Cambridge Dictionary",
+    "desc": "Definitions, pronunciations and examples you can trust."
+  },
+  {
+    "cat": "listen",
+    "url": "https://www.thisamericanlife.org/",
+    "name": "This American Life",
+    "desc": "True stories told in acts, the radio show that changed podcasting."
+  },
+  {
+    "cat": "listen",
+    "url": "https://www.radiolab.org/",
+    "name": "Radiolab",
+    "desc": "Science and philosophy stories told with sound design like music."
+  },
+  {
+    "cat": "listen",
+    "url": "https://www.nosuchthingasafish.com/",
+    "name": "No Such Thing As A Fish",
+    "desc": "Four researchers share the strangest facts they found this week."
+  },
+  {
+    "cat": "listen",
+    "url": "https://www.cbc.ca/listen/",
+    "name": "CBC Listen",
+    "desc": "Canadian radio, podcasts and live stations to stream from anywhere."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.duckduckgo.com/",
+    "name": "DuckDuckGo",
+    "desc": "A search engine that does not track you, with handy instant answers."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.adoptapet.com/",
+    "name": "Adopt a Pet",
+    "desc": "Search shelter dogs, cats and other pets hoping for a home near you."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.gardenersworld.com/",
+    "name": "Gardeners' World",
+    "desc": "Seasonal gardening jobs, plant guides and advice from the BBC team."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.finegardening.com/",
+    "name": "Fine Gardening",
+    "desc": "Expert advice on growing beautiful, healthy gardens of every size."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.seedsavers.org/",
+    "name": "Seed Savers Exchange",
+    "desc": "Preserving heirloom seeds and the stories that come with them."
+  },
+  {
+    "cat": "sky",
+    "url": "https://www.rareseeds.com/",
+    "name": "Baker Creek Heirloom Seeds",
+    "desc": "A catalogue of rare and heirloom seeds from around the world."
+  },
+  {
+    "cat": "make",
+    "url": "https://magma.com/",
+    "name": "Magma",
+    "desc": "Draw on the same canvas as friends, live, from anywhere in the world."
+  },
+  {
+    "cat": "read",
+    "url": "https://www.poetryoutloud.org/",
+    "name": "Poetry Out Loud",
+    "desc": "Students reciting great poems aloud, plus a library to explore."
+  }
+];
+
+  var button = document.getElementById('silliness');
+  var lastPick = document.getElementById('lastPick');
+  var landedText = document.getElementById('landedText');
+  var landedDesc = document.getElementById('landedDesc');
+  var heartCurrent = document.getElementById('heartCurrent');
+  var favsBox = document.getElementById('favs');
+  var favList = document.getElementById('favList');
+  var lastUrl = null;
+  var current = null;
+  var favourites = {}; // url -> site, for this visit only
+
+  function renderFavourites(){
+    var urls = Object.keys(favourites);
+    favsBox.classList.toggle('show', urls.length > 0);
+    favList.innerHTML = '';
+    urls.forEach(function(url){
+      var site = favourites[url];
+      var li = document.createElement('li');
+      li.className = 'fav-item';
+      var a = document.createElement('a');
+      a.href = site.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = site.name;
+      var remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'fav-remove';
+      remove.innerHTML = '&#10084;';
+      remove.setAttribute('aria-label', 'Remove ' + site.name + ' from favourites');
+      remove.addEventListener('click', function(){
+        delete favourites[url];
+        if (current && current.url === url) updateHeart();
+        renderFavourites();
+      });
+      li.appendChild(a);
+      li.appendChild(remove);
+      favList.appendChild(li);
+    });
+  }
+
+  function updateHeart(){
+    var on = !!(current && favourites[current.url]);
+    heartCurrent.setAttribute('aria-pressed', String(on));
+    heartCurrent.innerHTML = on ? '&#10084;' : '&#9825;';
+    if (current) {
+      heartCurrent.setAttribute('aria-label',
+        (on ? 'Remove ' : 'Heart ') + current.name + (on ? ' from favourites' : ' as a favourite'));
+    }
+  }
+
+  heartCurrent.addEventListener('click', function(){
+    if (!current) return;
+    if (favourites[current.url]) {
+      delete favourites[current.url];
+    } else {
+      favourites[current.url] = current;
+    }
+    updateHeart();
+    renderFavourites();
+  });
+
+  button.addEventListener('click', function(){
+    var choices = SITES.filter(function(site){ return site.url !== lastUrl; });
+    var pick = choices[Math.floor(Math.random() * choices.length)];
+    lastUrl = pick.url;
+    current = pick;
+    button.classList.remove('burst');
+    void button.offsetWidth;
+    button.classList.add('burst');
+    landedText.innerHTML = '';
+    landedText.appendChild(document.createTextNode('You landed on '));
+    var a = document.createElement('a');
+    a.href = pick.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = pick.name;
+    landedText.appendChild(a);
+    landedText.appendChild(document.createTextNode(' — tap again for another.'));
+    landedDesc.textContent = pick.desc;
+    lastPick.classList.add('show');
+    updateHeart();
+    window.open(pick.url, '_blank', 'noopener,noreferrer');
+  });
+
+  // Suggest a site. On Netlify, submissions go to the Netlify Forms
+  // inbox ("suggest-a-site") for review — nothing is added to the pool
+  // automatically. Netlify strips the data-netlify attribute from the
+  // form when it processes it at deploy time, so its absence tells us
+  // the form is live; anywhere else (such as a preview) we fall back to
+  // packaging the suggestion up for copying or downloading, and say so.
+  var form = document.getElementById('suggestForm');
+  var urlInput = document.getElementById('suggestUrl');
+  var noteInput = document.getElementById('suggestNote');
+  var nameInput = document.getElementById('suggestName');
+  var formError = document.getElementById('formError');
+  var confirmBox = document.getElementById('confirm');
+  var confirmText = document.getElementById('confirmText');
+  var suggestionText = document.getElementById('suggestionText');
+  var copyStatus = document.getElementById('copyStatus');
+  var submitButton = document.getElementById('suggestSubmit');
+  var copyButton = document.getElementById('copySuggestion');
+  var downloadButton = document.getElementById('downloadSuggestion');
+  var netlifyReady = !form.hasAttribute('data-netlify');
+
+  function showConfirm(message, packaged){
+    confirmText.textContent = message;
+    suggestionText.style.display = packaged ? '' : 'none';
+    copyButton.style.display = packaged ? '' : 'none';
+    downloadButton.style.display = packaged ? '' : 'none';
+    confirmBox.classList.add('show');
+    confirmBox.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  }
+
+  form.addEventListener('submit', function(event){
+    event.preventDefault();
+    formError.textContent = '';
+    copyStatus.textContent = '';
+    var rawUrl = urlInput.value.trim();
+    var note = noteInput.value.trim();
+    var name = nameInput.value.trim();
+    if (!rawUrl) {
+      formError.textContent = 'Pop in the website address first.';
+      urlInput.focus();
+      return;
+    }
+    var candidate = /^[a-z][a-z0-9+.-]*:\/\//i.test(rawUrl) ? rawUrl : 'https://' + rawUrl;
+    var parsed;
+    try {
+      parsed = new URL(candidate);
+    } catch (e) {
+      formError.textContent = 'That address doesn\u2019t look quite right — check it and try again.';
+      urlInput.focus();
+      return;
+    }
+    if ((parsed.protocol !== 'http:' && parsed.protocol !== 'https:') || parsed.hostname.indexOf('.') === -1) {
+      formError.textContent = 'That address doesn\u2019t look quite right — check it and try again.';
+      urlInput.focus();
+      return;
+    }
+    if (!note) {
+      formError.textContent = 'Add a short note about what the site is.';
+      noteInput.focus();
+      return;
+    }
+    var lines = [
+      'A Bit of Silliness — site suggestion',
+      'Website: ' + parsed.href,
+      'What it is: ' + note
+    ];
+    if (name) lines.push('Suggested by: ' + name);
+    suggestionText.value = lines.join('\n');
+    var thanks = name ? 'Thanks, ' + name + '! ' : 'Thanks! ';
+    function fallback(reason){
+      showConfirm(thanks + reason +
+        'Your suggestion is packaged up below, ready to copy or download and pass along for review. ' +
+        'It will only be added to the Silliness button after it has been checked live.', true);
+    }
+    if (!netlifyReady) {
+      fallback('This page isn\u2019t running on Netlify right now, so your suggestion was not submitted to the review queue. ');
+      return;
+    }
+    var honeypot = form.querySelector('[name="bot-field"]');
+    var body = new URLSearchParams();
+    body.set('form-name', 'suggest-a-site');
+    body.set('url', parsed.href);
+    body.set('note', note);
+    body.set('name', name);
+    body.set('bot-field', honeypot ? honeypot.value : '');
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending\u2026';
+    fetch('/', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: body.toString()
+    }).then(function(response){
+      if (!response.ok) throw new Error('Submission failed: ' + response.status);
+      showConfirm(thanks +
+        'Your suggestion has been submitted for review. ' +
+        'It will only be added to the Silliness button after it has been checked live.', false);
+    }).catch(function(){
+      fallback('Your suggestion couldn\u2019t be submitted just now, so it was not added to the review queue. ');
+    }).then(function(){
+      submitButton.disabled = false;
+      submitButton.textContent = 'Suggest this site';
+    });
+  });
+
+  document.getElementById('copySuggestion').addEventListener('click', function(){
+    function done(ok){
+      copyStatus.textContent = ok
+        ? 'Copied — ready to paste wherever suggestions are collected.'
+        : 'Copy didn\u2019t work here; select the text above and copy it by hand.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(suggestionText.value).then(function(){ done(true); }, function(){
+        suggestionText.select();
+        done(document.execCommand && document.execCommand('copy'));
+      });
+    } else {
+      suggestionText.select();
+      done(document.execCommand && document.execCommand('copy'));
+    }
+  });
+
+  document.getElementById('downloadSuggestion').addEventListener('click', function(){
+    var blob = new Blob([suggestionText.value + '\n'], {type: 'text/plain'});
+    var href = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = href;
+    a.download = 'silliness-suggestion.txt';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(href); }, 1000);
+    copyStatus.textContent = 'Downloaded — your suggestion is saved in that file, ready to pass along for review.';
+  });
+
+  document.getElementById('suggestAnother').addEventListener('click', function(){
+    form.reset();
+    formError.textContent = '';
+    copyStatus.textContent = '';
+    confirmBox.classList.remove('show');
+    urlInput.focus();
+  });
+})();
+</script>
+</body>
+</html>
